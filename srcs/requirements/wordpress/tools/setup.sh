@@ -3,6 +3,9 @@
 set -e
 
 DIR="/var/www/html"
+MYSQL_PASSWORD=$(cat /run/secrets/db_password)
+WP_ADMIN_PASSWORD=$(grep WP_ADMIN_PASSWORD /run/secrets/credentials | cut -d '=' -f2)
+WP_USER_PASSWORD=$(grep WP_USER_PASSWORD /run/secrets/credentials | cut -d '=' -f2)
 
 # Wait for MariaDB to be ready before doing anything (depends_on doesn't guarantee this)
 echo "Waiting for MariaDB to be ready..."

@@ -1,6 +1,8 @@
 #!/bin/sh
 
 DIR="/var/lib/mysql"
+MYSQL_PASSWORD=$(cat /run/secrets/db_password)
+MYSQL_ROOT_PASSWORD=$(cat /run/secrets/db_root_password)
 
 # If the mysql system directory doesn't exist yet, this is a first-time run
 if [ ! -d "$DIR/mysql" ]; then
