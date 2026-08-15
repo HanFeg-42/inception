@@ -1,5 +1,7 @@
 #!/bin/sh
 
+set -e
+
 DIR="/var/www/html"
 
 # Wait for MariaDB to be ready before doing anything (depends_on doesn't guarantee this)

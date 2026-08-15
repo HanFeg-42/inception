@@ -1,7 +1,7 @@
 VOLUME_DIR = /home/hfegrach/data
 
 setup:
-	mkdir -p $(VOLUME_DIR)/mariadb $(VOLUME_DIR)/wordpress
+	@mkdir -p $(VOLUME_DIR)/mariadb $(VOLUME_DIR)/wordpress
 
 all: setup up
 

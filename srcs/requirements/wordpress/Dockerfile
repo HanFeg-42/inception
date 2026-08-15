@@ -16,8 +16,11 @@ RUN apk update && apk add --no-cache \
     php83-opcache \
     php83-phar \
     php83-session \
+    mariadb-client \
     curl \
     tar
+
+RUN ln -s /usr/bin/php83 /usr/bin/php
 
 # WP-CLI: command-line tool to install/configure WordPress without a browser
 RUN curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar \
@@ -26,8 +29,12 @@ RUN curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli
 
 WORKDIR /var/www/html
 
+RUN sed -i 's/listen = 127.0.0.1:9000/listen = 0.0.0.0:9000/' /etc/php83/php-fpm.d/www.conf
+
 COPY tools/setup.sh /setup.sh
 RUN chmod +x /setup.sh
+
+COPY conf/php.ini /etc/php83/conf.d/zz-custom.ini
 
 EXPOSE 9000
 
