@@ -1,2 +1,2 @@
-secrets/*.txt
-.env
+# secrets/*.txt
+# .env
