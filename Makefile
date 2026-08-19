@@ -1,5 +1,5 @@
 VOLUME_DIR = /home/hfegrach/data
-COMPOSE = docker-compose -f srcs/docker-compose.yml
+COMPOSE = docker compose -f srcs/docker-compose.yml
 
 all: setup up
 
@@ -13,7 +13,6 @@ down:
 	$(COMPOSE) down
 
 clean: down
-# 	rm -rf $(VOLUME_DIR)/mariadb $(VOLUME_DIR)/wordpress
 	$(COMPOSE) down --rmi all
 
 fclean: clean

@@ -45,6 +45,23 @@ services:
       - wordpress
     restart: on-failure
 
+  website:
+    build: ./requirements/bonus/website
+    container_name: website
+    image: website
+    networks:
+      - inception
+  
+  adminer:
+    build: ./requirements/bonus/adminer
+    container_name: adminer
+    image: adminer
+    networks:
+      - inception
+    depends_on:
+      - mariadb
+    restart: on-failure
+
 networks:
   inception:
     driver: bridge
